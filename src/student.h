@@ -8,7 +8,7 @@ struct Student
   std::string name;
   std::string studentID;
   int locationID;
-  std::vector<int> classCodes;
+  std::vector<std::string> classCodes;
 
 };
 
