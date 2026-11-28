@@ -27,6 +27,7 @@ add_executable(Main
         src/Graph.h
         src/Graph.cpp
         src/Connection.h
+        src/student.h
 )
         
 # These tests can use the Catch2-provided main
