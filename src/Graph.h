@@ -17,6 +17,7 @@ public:
   const std::vector<Connection>& getNeighbors(int LocationID) const;
   std::string checkEdgesStatus(int locationID1, int locationID2) const;
   void toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs);
+  bool isConnected(int locationID1, int locationID2) const;
 };
 
 

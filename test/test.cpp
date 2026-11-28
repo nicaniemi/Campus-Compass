@@ -97,3 +97,18 @@ TEST_CASE("Test 5 - Verify edges can be opened and closed", "[toggleEdgesClosure
 
   REQUIRE(graph.checkEdgesStatus(1, 99) == "DNE");
 }
+
+TEST_CASE("Test 6 - Verify isConnected returns true for open roads and false if route doesn't exist", "[isConnected]")
+{
+  Graph graph(makeTestEdges());
+
+  REQUIRE(graph.isConnected(1,4) == true);
+
+  graph.toggleEdgesClosure({{1, 4}});
+
+  REQUIRE(graph.isConnected(1,4) == true);
+
+  graph.toggleEdgesClosure({{2, 4}});
+
+  REQUIRE(graph.isConnected(1,4) == false);
+}

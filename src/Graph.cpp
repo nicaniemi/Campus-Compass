@@ -1,5 +1,7 @@
 #include <vector>
 #include <utility>
+#include <queue>
+#include <set>
 #include "Graph.h"
 
 Graph::Graph(const std::vector<Edge>& edges) // Create the graph of all the roads
@@ -56,4 +58,41 @@ void Graph::toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs
       }
     }
   }
+}
+
+bool Graph::isConnected(int locationID1, int locationID2) const // BFS from Module 8 slides
+{
+  std::set<int> visited;
+  std::queue<int> q;
+  visited.insert(locationID1);
+  q.push(locationID1);
+
+  while (!q.empty())
+  {
+    auto u = q.front();
+    q.pop();
+
+    if (u == locationID2)
+    {
+      return true;
+    }
+
+    auto entry = adjList.find(u);
+    if (entry == adjList.end())
+    {
+      continue;
+    }
+
+    const auto& neighbors = entry->second;
+
+    for (auto v : neighbors)
+    {
+      if (v.isOpen == true && visited.count(v.destinationID) == 0)
+      {
+        visited.insert(v.destinationID);
+        q.push(v.destinationID);
+      }
+    }
+  }
+  return false;
 }
