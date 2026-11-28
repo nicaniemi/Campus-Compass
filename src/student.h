@@ -9,7 +9,6 @@ struct Student
   std::string studentID;
   int locationID;
   std::vector<std::string> classCodes;
-
 };
 
 #endif // CAMPUS_COMPASS_STUDENT_H

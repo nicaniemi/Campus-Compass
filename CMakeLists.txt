@@ -28,6 +28,9 @@ add_executable(Main
         src/Graph.cpp
         src/Connection.h
         src/student.h
+        src/student.cpp
+        src/studentRegistry.h
+        src/studentRegistry.cpp
 )
         
 # These tests can use the Catch2-provided main
@@ -37,6 +40,8 @@ add_executable(Tests
         src/data.h
         src/loader.cpp
         src/Graph.cpp
+        src/student.cpp
+        src/studentRegistry.cpp
         )
         
 target_link_libraries(Tests PRIVATE Catch2::Catch2WithMain) #link catch to test.cpp file

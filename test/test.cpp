@@ -6,6 +6,8 @@
 #include "loader.h"
 #include "graph.h"
 #include "Connection.h"
+#include "studentRegistry.h"
+#include "student.h"
 
 namespace
 {
@@ -111,4 +113,13 @@ TEST_CASE("Test 6 - Verify isConnected returns true for open roads and false if 
   graph.toggleEdgesClosure({{2, 4}});
 
   REQUIRE(graph.isConnected(1,4) == false);
+}
+
+TEST_CASE("Test 7 - Verify insertions", "[insert]")
+{
+
+  studentRegistry registry;
+
+  REQUIRE(registry.insert("John Smith", "01234567", 1, {"COP3530"}) == true);
+  REQUIRE(registry.insert("John-Smith", "01234567", 1, {"COP3530"}) == false);
 }
