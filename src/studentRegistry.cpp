@@ -28,3 +28,17 @@ bool studentRegistry::insert(std::string studentName, std::string studentID, int
   }
 }
 
+bool studentRegistry::remove(std::string studentID)
+{
+  if (students.find(studentID) != students.end())
+  {
+    students.erase(studentID);
+  }
+
+  else
+  {
+    return false;
+  }
+  return true;
+}
+

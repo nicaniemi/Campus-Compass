@@ -10,6 +10,7 @@ class studentRegistry
   std::unordered_map<std::string, Student> students;
 public:
   bool insert(std::string studentName, std::string studentID, int locationID, const std::vector<std::string>& classCodes);
+  bool remove(std::string studentID);
 
 };
 

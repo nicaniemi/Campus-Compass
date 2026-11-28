@@ -123,3 +123,13 @@ TEST_CASE("Test 7 - Verify insertions", "[insert]")
   REQUIRE(registry.insert("John Smith", "01234567", 1, {"COP3530"}) == true);
   REQUIRE(registry.insert("John-Smith", "01234567", 1, {"COP3530"}) == false);
 }
+
+TEST_CASE("Test 8 - Verify removals", "[removal]")
+{
+  studentRegistry registry;
+
+  registry.insert("John Smith", "01234567", 1, {"COP3530"});
+
+  REQUIRE(registry.remove("01234567") == true);
+  REQUIRE(registry.remove("69887752") == false);
+}
