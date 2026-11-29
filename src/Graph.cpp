@@ -96,3 +96,43 @@ bool Graph::isConnected(int locationID1, int locationID2) const // BFS from Modu
   }
   return false;
 }
+
+std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID) const
+{
+  std::priority_queue<std::pair<int,int>,std::vector<std::pair<int,int>>, std::greater<>> pq;
+  std::unordered_map<int,int> distances; // Create a map to store the best distance to the next location
+
+  pq.emplace(0, startLocationID); // Put starting location into PQ
+  distances[startLocationID] = 0; // Initialize the distance to start as 0 (because we're there already)
+
+  while (!pq.empty())
+  {
+    auto u = pq.top();
+    pq.pop();
+
+    auto neighbors = adjList.find(u.second);
+
+    if (neighbors != adjList.end())
+    {
+      for (auto v : neighbors->second)
+      {
+        if (v.isOpen == false)
+        {
+          continue;
+        }
+        else
+        {
+          auto distance = distances.find(v.destinationID);
+          int travelTime = u.first + v.travelTime;
+
+          if (distance == distances.end() || travelTime < distance->second)
+          {
+            distances[v.destinationID] = travelTime;
+            pq.emplace(travelTime, v.destinationID);
+          }
+        }
+      }
+    }
+  }
+  return distances;
+}

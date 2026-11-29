@@ -18,6 +18,8 @@ public:
   std::string checkEdgesStatus(int locationID1, int locationID2) const;
   void toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs);
   bool isConnected(int locationID1, int locationID2) const;
+  std::unordered_map<int,int> printShortestEdgesHelper(int startLocationID) const;
+  void printShortestEdges(const std::string& studentID);
 };
 
 

@@ -156,3 +156,18 @@ TEST_CASE("Test 10 - Verify replaceClass", "[replaceClass]")
   REQUIRE(registry.replaceClass("01234567", "COP3530", "COT3100") == true);
   REQUIRE(registry.replaceClass("01234567", "COP4600", "AB1") == false);
 }
+
+TEST_CASE("Test 11 - Verify shortest times", "[printShortestEdgesHelper]")
+{
+  Graph graph(makeTestEdges());
+
+  const auto& distances = graph.printShortestEdgesHelper(1);
+
+  REQUIRE(distances.at(4) == 2);
+
+  graph.toggleEdgesClosure({{1, 4}});
+
+  const auto& distances2 = graph.printShortestEdgesHelper(1);
+
+  REQUIRE(distances2.at(4) == 6);
+}
