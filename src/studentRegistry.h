@@ -13,6 +13,7 @@ public:
   bool remove(const std::string& studentID);
   bool dropClass(const std::string& studentID, const std::string& classCode);
   bool replaceClass(const std::string& studentID, const std::string& classCodeOld, const std::string& classCodeNew);
+  const Student* findStudent(const std::string& studentID) const;
 };
 
 #endif // CAMPUS_COMPASS_STUDENTREGISTRY_H

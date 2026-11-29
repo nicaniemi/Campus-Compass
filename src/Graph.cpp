@@ -3,6 +3,7 @@
 #include <queue>
 #include <set>
 #include "Graph.h"
+#include "studentRegistry.h"
 
 Graph::Graph(const std::vector<Edge>& edges) // Create the graph of all the roads
 {
@@ -136,3 +137,7 @@ std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID)
   }
   return distances;
 }
+
+void Graph::printShortestEdges(const std::string& studentID)
+{
+  auto student = registry.findStudent(studentID);

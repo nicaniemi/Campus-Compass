@@ -100,3 +100,19 @@ bool studentRegistry::replaceClass(const std::string& studentID, const std::stri
   return false;
 }
 
+const Student* studentRegistry::findStudent(const std::string& studentID) const
+{
+  auto student = students.find(studentID);
+
+  if (student == students.end())
+  {
+    return nullptr;
+  }
+
+  else
+  {
+    return &student->second;
+  }
+}
+
+
