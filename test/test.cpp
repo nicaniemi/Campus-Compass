@@ -133,3 +133,26 @@ TEST_CASE("Test 8 - Verify removals", "[removal]")
   REQUIRE(registry.remove("01234567") == true);
   REQUIRE(registry.remove("69887752") == false);
 }
+
+TEST_CASE("Test 9 - Verify dropping classes", "[dropClass]")
+{
+  studentRegistry registry;
+
+  registry.insert("John Smith", "01234567", 1, {"COP3530", "COP3503"});
+
+  REQUIRE(registry.dropClass("01234567", "COP3530") == true);
+  REQUIRE(registry.dropClass("01234567", "COP3530") == false);
+  REQUIRE(registry.dropClass("01234567", "COP3503") == true);
+  REQUIRE(registry.dropClass("01234567", "COP3503") == false);
+
+}
+
+TEST_CASE("Test 10 - Verify replaceClass", "[replaceClass]")
+{
+  studentRegistry registry;
+
+  registry.insert("John Smith", "01234567", 1, {"COP3530", "COP3503"});
+
+  REQUIRE(registry.replaceClass("01234567", "COP3530", "COT3100") == true);
+  REQUIRE(registry.replaceClass("01234567", "COP4600", "AB1") == false);
+}

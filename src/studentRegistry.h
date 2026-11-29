@@ -9,9 +9,10 @@ class studentRegistry
 {
   std::unordered_map<std::string, Student> students;
 public:
-  bool insert(std::string studentName, std::string studentID, int locationID, const std::vector<std::string>& classCodes);
-  bool remove(std::string studentID);
-
+  bool insert(const std::string& studentName, std::string studentID, int locationID, const std::vector<std::string>& classCodes);
+  bool remove(const std::string& studentID);
+  bool dropClass(const std::string& studentID, const std::string& classCode);
+  bool replaceClass(const std::string& studentID, const std::string& classCodeOld, const std::string& classCodeNew);
 };
 
 #endif // CAMPUS_COMPASS_STUDENTREGISTRY_H
