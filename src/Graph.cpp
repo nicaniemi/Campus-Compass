@@ -101,7 +101,7 @@ bool Graph::isConnected(int locationID1, int locationID2) const // BFS from Modu
   return false;
 }
 
-std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID) const
+std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID, std::unordered_map<int, int>& predecessors) const
 {
   std::priority_queue<std::pair<int,int>,std::vector<std::pair<int,int>>, std::greater<>> pq;
   std::unordered_map<int,int> distances; // Create a map to store the best distance to the next location
@@ -109,6 +109,7 @@ std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID)
   pq.emplace(0, startLocationID); // Put starting location into PQ
   distances[startLocationID] = 0; // Initialize the distance to start as 0 (because we're there already)
 
+  // Dijkstra's algorithm from chapter 8 slides
   while (!pq.empty())
   {
     auto u = pq.top();
@@ -132,6 +133,7 @@ std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID)
           if (distance == distances.end() || travelTime < distance->second)
           {
             distances[v.destinationID] = travelTime;
+            predecessors[v.destinationID] = u.second;
             pq.emplace(travelTime, v.destinationID);
           }
         }
@@ -143,11 +145,14 @@ std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID)
 
 void Graph::printShortestEdges(const std::string& studentID, const studentRegistry& registry, const std::unordered_map<std::string, int>& classLocations) const
 {
+
+  std::unordered_map<int, int> predecessors;
+
   const auto student = registry.findStudent(studentID);
 
   if (student != nullptr)
   {
-    const auto distances = printShortestEdgesHelper(student->locationID);
+    const auto distances = printShortestEdgesHelper(student->locationID, predecessors);
     std::cout << "Time For Shortest Edges: " << student->name << std::endl;
 
     auto sortedClassCodes = student->classCodes;
@@ -168,4 +173,118 @@ void Graph::printShortestEdges(const std::string& studentID, const studentRegist
       std::cout << code << ": " << travelTime << std::endl;
     }
   }
+}
+
+int Graph::mstHelper(const std::set<int>& zoneLocations) const
+{
+  std::set<int> visited;
+  std::priority_queue<std::pair<int,int>, std::vector<std::pair<int,int>>, std::greater<>> minPQ;
+
+  int totalCost = 0;
+
+  if (!zoneLocations.empty())
+  {
+    visited.insert(*zoneLocations.begin());
+  }
+
+  else if (zoneLocations.empty())
+  {
+    return 0;
+  }
+
+  auto start = *zoneLocations.begin();
+
+  if (zoneLocations.find(start) != zoneLocations.end())
+  {
+    auto neighbors = adjList.find(start);
+    if (neighbors != adjList.end())
+    {
+      for (auto connection : neighbors->second)
+      {
+        if (connection.isOpen && zoneLocations.find(connection.destinationID) != zoneLocations.end() && visited.find(connection.destinationID) == visited.end())
+        {
+          minPQ.emplace(connection.travelTime, connection.destinationID);
+        }
+      }
+    }
+  }
+
+
+  while (zoneLocations.size() != visited.size())
+  {
+    if (!minPQ.empty())
+    {
+      auto current = minPQ.top();
+      minPQ.pop();
+
+      if (visited.find(current.second) == visited.end())
+      {
+        visited.insert(current.second);
+        totalCost += current.first;
+        auto next = adjList.find(current.second);
+        if (next != adjList.end())
+        {
+          for (auto connection : next->second)
+          {
+            if (connection.isOpen && zoneLocations.find(connection.destinationID) != zoneLocations.end() && visited.find(connection.destinationID) == visited.end())
+            {
+              minPQ.emplace(connection.travelTime, connection.destinationID);
+            }
+          }
+        }
+      }
+    }
+    else if (minPQ.empty() || !zoneLocations.empty())
+    {
+      return 0;
+    }
+  }
+  return totalCost;
+}
+
+
+void Graph::printStudentZone(const std::string& studentID, const studentRegistry& registry, const std::unordered_map<std::string, int>& classLocations) const
+{
+
+  std::unordered_map<int, int> predecessors;
+
+  const auto* currentStudent = registry.findStudent(studentID);
+  if (currentStudent == nullptr)
+  {
+    return;
+  }
+
+  const auto result = printShortestEdgesHelper(currentStudent->locationID, predecessors);
+
+  // Populate zoneLocations for MST
+
+  std::set<int> zoneLocations;
+  zoneLocations.insert(currentStudent->locationID);
+
+  for (const auto& classCode : currentStudent->classCodes)
+  {
+    auto location = classLocations.find(classCode);
+    if (location != classLocations.end())
+    {
+      auto classRoom = location->second;
+      if (result.find(classRoom) != result.end())
+      {
+        while (classRoom != currentStudent->locationID)
+        {
+          auto classPredecessor = predecessors.find(classRoom);
+          if (classPredecessor != predecessors.end())
+          {
+            zoneLocations.insert(classRoom);
+            classRoom = classPredecessor->second;
+          }
+          else if (classPredecessor == predecessors.end())
+          {
+            return;
+          }
+        }
+      }
+    }
+  }
+  const int zoneCost = mstHelper(zoneLocations);
+  std::cout << "Student Zone Cost For " << currentStudent->name << ": " << zoneCost << std::endl;
 }

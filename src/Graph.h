@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <unordered_map>
+#include <set>
 #include "data.h"
 #include "Connection.h"
 #include "studentRegistry.h"
@@ -19,8 +20,10 @@ public:
   std::string checkEdgesStatus(int locationID1, int locationID2) const;
   void toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs);
   bool isConnected(int locationID1, int locationID2) const;
-  std::unordered_map<int,int> printShortestEdgesHelper(int startLocationID) const;
+  std::unordered_map<int,int> printShortestEdgesHelper(int startLocationID, std::unordered_map<int, int>& predecessors) const;
   void printShortestEdges(const std::string& studentID, const studentRegistry& registry, const std::unordered_map<std::string, int>& classLocations) const;
+  int mstHelper(const std::set<int>& zoneLocations) const;
+  void printStudentZone(const std::string& studentID, const studentRegistry& registry, const std::unordered_map<std::string, int>& classLocations) const;
 };
 
 

@@ -165,13 +165,15 @@ TEST_CASE("Test 11 - Verify shortest times", "[printShortestEdgesHelper]")
 {
   Graph graph(makeTestEdges());
 
-  const auto& distances = graph.printShortestEdgesHelper(1);
+  std::unordered_map<int, int> predecessors;
+
+  const auto& distances = graph.printShortestEdgesHelper(1, predecessors);
 
   REQUIRE(distances.at(4) == 2);
 
   graph.toggleEdgesClosure({{1, 4}});
 
-  const auto& distances2 = graph.printShortestEdgesHelper(1);
+  const auto& distances2 = graph.printShortestEdgesHelper(1, predecessors);
 
   REQUIRE(distances2.at(4) == 6);
 }
@@ -200,4 +202,39 @@ TEST_CASE("Test 12 - Verify printShortestEdges", "[printShortestEdges]")
   std::cout.rdbuf(originalBuffer);
 
   REQUIRE(output.str() == "Time For Shortest Edges: John Smith\n" "COP3502: -1\n" "COP3503: 4\n");
+}
+
+TEST_CASE("Test 13 - Verify printStudentZone returning the right cost for the MST helper", "[printStudentZone & MST helper]")
+{
+  Graph graph(makeTestEdges());
+
+  studentRegistry registry;
+
+  registry.insert("John Smith", "01234567", 1, {"COP3502"});
+
+  const std::unordered_map<std::string, int> classLocations {{"COP3502", 4}};
+
+  graph.toggleEdgesClosure({{1, 4}});
+
+  std::ostringstream output;
+  auto* originalBuffer = std::cout.rdbuf(output.rdbuf());
+  graph.printStudentZone("01234567", registry, classLocations);
+  std::cout.rdbuf(originalBuffer);
+
+  REQUIRE(output.str() == "Student Zone Cost For John Smith: 6\n");
+}
+
+TEST_CASE("Test 14 - Verify mstHelper returns correct costs", "[mstHelper]")
+{
+  Graph graph(makeTestEdges());
+
+  const std::set<int> zoneLocations{1, 2, 4};
+
+  REQUIRE(graph.mstHelper(zoneLocations) == 5);
+
+  graph.toggleEdgesClosure({{1,4}});
+
+  REQUIRE(graph.mstHelper(zoneLocations) == 6);
+
+
 }
