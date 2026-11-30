@@ -12,5 +12,13 @@ struct Edge // Define what an edge is
   int time;
 };
 
+struct Class
+{
+  std::string classCode;
+  int locationID;
+  std::string startTime;
+  std::string endTime;
+};
+
 
 #endif // CAMPUS_COMPASS_CLASSDATA_H

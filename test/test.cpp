@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <iostream>
+#include <iomanip>
 #include <vector>
 
 #include "data.h"
@@ -33,9 +34,12 @@ namespace
 
 TEST_CASE("Test 1 - Ensure properly loaded data", "[loading]")
 {
-  auto loaded = loadEdges("C:/Users/Nicol/CLionProjects/Campus-Connector/data/edges.csv");
+  auto loadedEdges = loadEdges("C:/Users/Nicol/CLionProjects/Campus-Connector/data/edges.csv");
+  auto loadedClasses = loadClasses("C:/Users/Nicol/CLionProjects/Campus-Connector/data/classes.csv");
 
-  REQUIRE(loaded.size() == 72);
+
+  REQUIRE(loadedEdges.size() == 72);
+  REQUIRE(loadedClasses.size() == 32);
 }
 
 TEST_CASE("Test 2 - Verify first 5 loaded edges", "[loading]")
@@ -170,4 +174,30 @@ TEST_CASE("Test 11 - Verify shortest times", "[printShortestEdgesHelper]")
   const auto& distances2 = graph.printShortestEdgesHelper(1);
 
   REQUIRE(distances2.at(4) == 6);
+}
+
+TEST_CASE("Test 12 - Verify printShortestEdges", "[printShortestEdges]")
+{
+  Graph graph(makeTestEdges());
+
+  studentRegistry registry;
+
+  registry.insert("John Smith", "01234567", 1, {"COP3502", "COP3503"});
+
+  const std::unordered_map<std::string, int> classLocations {{"COP3502", 4}, {"COP3503", 50}};
+  std::ostringstream output;
+  auto* originalBuffer = std::cout.rdbuf(output.rdbuf());
+  graph.printShortestEdges("01234567", registry, classLocations);
+  std::cout.rdbuf(originalBuffer);
+
+  REQUIRE(output.str() == "Time For Shortest Edges: John Smith\n" "COP3502: 2\n" "COP3503: 4\n");
+
+  graph.toggleEdgesClosure({{1, 4}, {2,4}});
+
+  output.str("");
+  originalBuffer = std::cout.rdbuf(output.rdbuf());
+  graph.printShortestEdges("01234567", registry, classLocations);
+  std::cout.rdbuf(originalBuffer);
+
+  REQUIRE(output.str() == "Time For Shortest Edges: John Smith\n" "COP3502: -1\n" "COP3503: 4\n");
 }

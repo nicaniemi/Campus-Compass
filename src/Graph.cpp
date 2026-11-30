@@ -1,9 +1,12 @@
-#include <vector>
-#include <utility>
+#include "Graph.h"
+#include "catch2/internal/catch_stdstreams.hpp"
+#include "studentRegistry.h"
+#include <algorithm>
+#include <iostream>
 #include <queue>
 #include <set>
-#include "Graph.h"
-#include "studentRegistry.h"
+#include <utility>
+#include <vector>
 
 Graph::Graph(const std::vector<Edge>& edges) // Create the graph of all the roads
 {
@@ -138,6 +141,31 @@ std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID)
   return distances;
 }
 
-void Graph::printShortestEdges(const std::string& studentID)
+void Graph::printShortestEdges(const std::string& studentID, const studentRegistry& registry, const std::unordered_map<std::string, int>& classLocations) const
 {
-  auto student = registry.findStudent(studentID);
+  const auto student = registry.findStudent(studentID);
+
+  if (student != nullptr)
+  {
+    const auto distances = printShortestEdgesHelper(student->locationID);
+    std::cout << "Time For Shortest Edges: " << student->name << std::endl;
+
+    auto sortedClassCodes = student->classCodes;
+    std::sort(sortedClassCodes.begin(), sortedClassCodes.end());
+
+    for (const auto& code : sortedClassCodes)
+    {
+      int travelTime = -1;
+      auto classRoom = classLocations.find(code);
+      if (classRoom != classLocations.end())
+      {
+        auto dist = distances.find(classRoom->second);
+        if (dist != distances.end())
+        {
+          travelTime = dist->second;
+        }
+      }
+      std::cout << code << ": " << travelTime << std::endl;
+    }
+  }
+}

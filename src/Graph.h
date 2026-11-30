@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include "data.h"
 #include "Connection.h"
+#include "studentRegistry.h"
 
 #pragma once
 
@@ -19,7 +20,7 @@ public:
   void toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs);
   bool isConnected(int locationID1, int locationID2) const;
   std::unordered_map<int,int> printShortestEdgesHelper(int startLocationID) const;
-  void printShortestEdges(const std::string& studentID);
+  void printShortestEdges(const std::string& studentID, const studentRegistry& registry, const std::unordered_map<std::string, int>& classLocations) const;
 };
 
 
