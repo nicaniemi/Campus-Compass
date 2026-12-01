@@ -6,11 +6,9 @@
 
 #include "data.h"
 #include "loader.h"
-#include "graph.h"
-#include "student.h"
+#include "Graph.h"
 #include "studentRegistry.h"
 
-#include <limits>
 
 int main()
 {
