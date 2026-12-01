@@ -115,4 +115,40 @@ const Student* studentRegistry::findStudent(const std::string& studentID) const
   }
 }
 
+int studentRegistry::removeClass(const std::string& classCode, const std::unordered_map<std::string, int>& classLocations)
+{
+  // Base case, don't do anything if the class isn't valid
+  if (!regex_match(classCode, std::regex("^[A-Z]{3}[0-9]{4}")))
+  {
+    return 0;
+  }
 
+  if (classLocations.find(classCode) == classLocations.end())
+  {
+    return 0;
+  }
+
+  std::vector<std::string> studentIDs;
+  int dropped = 0;
+
+  for (const auto& student : students)
+  {
+    for (size_t i = 0; i < student.second.classCodes.size(); i++)
+    {
+      if (student.second.classCodes[i] == classCode)
+      {
+        studentIDs.push_back(student.first);
+        break;
+      }
+    }
+  }
+
+  for (const auto& studentID : studentIDs)
+  {
+    if (dropClass(studentID, classCode) == true)
+    {
+      dropped += 1;
+    }
+  }
+  return dropped;
+}

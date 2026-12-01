@@ -1,5 +1,4 @@
 #include "Graph.h"
-#include "catch2/internal/catch_stdstreams.hpp"
 #include "studentRegistry.h"
 #include <algorithm>
 #include <iostream>
@@ -14,6 +13,9 @@ Graph::Graph(const std::vector<Edge>& edges) // Create the graph of all the road
   {
     auto& start = adjList[edge.LocationID_1];
     start.push_back({edge.LocationID_2, edge.time});
+
+    auto& reverse = adjList[edge.LocationID_2];
+    reverse.push_back({edge.LocationID_1, edge.time});
   }
 }
 
@@ -22,7 +24,7 @@ const std::vector<Connection>& Graph::getNeighbors(int LocationID) const // Retu
   return adjList.at(LocationID);
 }
 
-std::string Graph::checkEdgesStatus(int locationID1, int locationID2) const
+std::string Graph::checkEdgeStatus(int locationID1, int locationID2) const
 {
   if (adjList.find(locationID1) != adjList.end())
   {
@@ -58,6 +60,16 @@ void Graph::toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs
       if (neighbor.destinationID == locationID2)
       {
         neighbor.isOpen = !neighbor.isOpen;
+
+        auto& reverse = adjList.at(locationID2);
+        for (auto& back : reverse)
+        {
+          if (back.destinationID == locationID1)
+          {
+            back.isOpen = neighbor.isOpen;
+            break;
+          }
+        }
         break;
       }
     }

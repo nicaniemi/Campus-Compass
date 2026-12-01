@@ -17,7 +17,7 @@ class Graph // Graph for all the connections between locations
 public:
   Graph(const std::vector<Edge>& edges);
   const std::vector<Connection>& getNeighbors(int LocationID) const;
-  std::string checkEdgesStatus(int locationID1, int locationID2) const;
+  std::string checkEdgeStatus(int locationID1, int locationID2) const;
   void toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs);
   bool isConnected(int locationID1, int locationID2) const;
   std::unordered_map<int,int> printShortestEdgesHelper(int startLocationID, std::unordered_map<int, int>& predecessors) const;
