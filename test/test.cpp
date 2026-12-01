@@ -78,9 +78,9 @@
 //{
 //  Graph graph(makeTestEdges());
 //
-//  const auto& edge1 = graph.checkEdgesStatus(1, 4);
-//  const auto& edge2 = graph.checkEdgesStatus(1, 99);
-//  const auto& edge3 = graph.checkEdgesStatus(99, 1);
+//  const auto& edge1 = graph.checkEdgeStatus(1, 4);
+//  const auto& edge2 = graph.checkEdgeStatus(1, 99);
+//  const auto& edge3 = graph.checkEdgeStatus(99, 1);
 //
 //  REQUIRE(edge1 == "open");
 //  REQUIRE(edge2 == "DNE");
@@ -93,15 +93,15 @@
 //
 //  graph.toggleEdgesClosure({{1, 4}});
 //
-//  REQUIRE(graph.checkEdgesStatus(1, 4) == "closed");
+//  REQUIRE(graph.checkEdgeStatus(1, 4) == "closed");
 //
 //  graph.toggleEdgesClosure({{1, 4}});
 //
-//  REQUIRE(graph.checkEdgesStatus(1, 4) == "open");
+//  REQUIRE(graph.checkEdgeStatus(1, 4) == "open");
 //
 //  graph.toggleEdgesClosure({{1, 99}});
 //
-//  REQUIRE(graph.checkEdgesStatus(1, 99) == "DNE");
+//  REQUIRE(graph.checkEdgeStatus(1, 99) == "DNE");
 //}
 //
 //TEST_CASE("Test 6 - Verify isConnected returns true for open roads and false if route doesn't exist", "[isConnected]")

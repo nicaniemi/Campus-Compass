@@ -26,10 +26,10 @@ const std::vector<Connection>& Graph::getNeighbors(int LocationID) const // Retu
 
 std::string Graph::checkEdgeStatus(int locationID1, int locationID2) const
 {
-  if (adjList.find(locationID1) != adjList.end())
+  if (adjList.find(locationID1) != adjList.end()) // If locationID1 exists in the adjList
   {
-    const auto& neighbors = getNeighbors(locationID1);
-    for (auto& neighbor : neighbors)
+    const auto& neighbors = getNeighbors(locationID1); // Get the neighbors
+    for (auto& neighbor : neighbors) // Loop through each neighbor
     {
       if (neighbor.destinationID == locationID2)
       {
@@ -47,9 +47,9 @@ std::string Graph::checkEdgeStatus(int locationID1, int locationID2) const
   return "DNE";
 }
 
-void Graph::toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs)
+void Graph::toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs) // Close specified edges
 {
-  for (const auto& edge : edgePairs)
+  for (const auto& edge : edgePairs) // For each pair of edges
   {
     int locationID1 = edge.first;
     int locationID2 = edge.second;
@@ -59,8 +59,9 @@ void Graph::toggleEdgesClosure(const std::vector<std::pair<int, int>>& edgePairs
     {
       if (neighbor.destinationID == locationID2)
       {
-        neighbor.isOpen = !neighbor.isOpen;
+        neighbor.isOpen = !neighbor.isOpen; // Flip the isOpen bool
 
+        // Same as above but consider the reverse connection, ex. 12 -> 21 and 21 -> 12
         auto& reverse = adjList.at(locationID2);
         for (auto& back : reverse)
         {
@@ -158,21 +159,23 @@ std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID,
 void Graph::printShortestEdges(const std::string& studentID, const studentRegistry& registry, const std::unordered_map<std::string, int>& classLocations) const
 {
 
-  std::unordered_map<int, int> predecessors;
+  std::unordered_map<int, int> predecessors; // Map of predecessors
 
-  const auto student = registry.findStudent(studentID);
+  const auto student = registry.findStudent(studentID); // Find the student we want to use
 
-  if (student != nullptr)
+  if (student != nullptr) // If the student exists
   {
+    // Add weights of predecessors to end point
     const auto distances = printShortestEdgesHelper(student->locationID, predecessors);
     std::cout << "Time For Shortest Edges: " << student->name << std::endl;
 
+    // Sort class codes
     auto sortedClassCodes = student->classCodes;
     std::sort(sortedClassCodes.begin(), sortedClassCodes.end());
 
     for (const auto& code : sortedClassCodes)
     {
-      int travelTime = -1;
+      int travelTime = -1; // Initialize travel time to -1, change if we can travel from start to finish
       auto classRoom = classLocations.find(code);
       if (classRoom != classLocations.end())
       {
@@ -187,7 +190,7 @@ void Graph::printShortestEdges(const std::string& studentID, const studentRegist
   }
 }
 
-int Graph::mstHelper(const std::set<int>& zoneLocations) const
+int Graph::mstHelper(const std::set<int>& zoneLocations) const // Build an MST
 {
   std::set<int> visited;
   std::priority_queue<std::pair<int,int>, std::vector<std::pair<int,int>>, std::greater<>> minPQ;
@@ -204,6 +207,7 @@ int Graph::mstHelper(const std::set<int>& zoneLocations) const
     return 0;
   }
 
+  // Prim's algorithm to build an MST
   auto start = *zoneLocations.begin();
 
   if (zoneLocations.find(start) != zoneLocations.end())

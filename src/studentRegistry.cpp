@@ -6,11 +6,12 @@
 
 bool studentRegistry::insert(const std::string& studentName, std::string studentID, const int locationID, const std::vector<std::string>& classCodes)
 {
-  if (students.find(studentID) != students.end())
+  if (students.find(studentID) != students.end()) // If the student is in students
   {
     return false;
   }
 
+  // Ensure name and ID are valid
   if (!regex_match(studentName, std::regex("^[A-Za-z ]+")))
   {
     return false;
@@ -30,7 +31,7 @@ bool studentRegistry::insert(const std::string& studentName, std::string student
 
 bool studentRegistry::remove(const std::string& studentID)
 {
-  if (students.find(studentID) != students.end())
+  if (students.find(studentID) != students.end()) // If the student is in students
   {
     students.erase(studentID);
   }
@@ -78,15 +79,18 @@ bool studentRegistry::replaceClass(const std::string& studentID, const std::stri
     return false;
   }
 
+  // Get all of the student's classes
   auto& codes = currentStudent->second.classCodes;
   const auto& oldCode = std::find(codes.begin(), codes.end(), classCodeOld);
   const auto& newCode = std::find(codes.begin(), codes.end(), classCodeNew);
 
+  // Ensure class code is valid
   if (!regex_match(classCodeNew, std::regex("^[A-Z]{3}[0-9]{4}")))
   {
     return false;
   }
 
+  // If the student isn't taking the class we want to replace
   if (oldCode == codes.end() || newCode != codes.end())
   {
     return false;
@@ -94,13 +98,13 @@ bool studentRegistry::replaceClass(const std::string& studentID, const std::stri
 
   else
   {
-    std::replace(codes.begin(), codes.end(), classCodeOld, classCodeNew);
+    std::replace(codes.begin(), codes.end(), classCodeOld, classCodeNew); // Replace the old class with the new
     return true;
   }
   return false;
 }
 
-const Student* studentRegistry::findStudent(const std::string& studentID) const
+const Student* studentRegistry::findStudent(const std::string& studentID) const // Return the student given an ID
 {
   auto student = students.find(studentID);
 
@@ -133,7 +137,7 @@ int studentRegistry::removeClass(const std::string& classCode, const std::unorde
 
   for (const auto& student : students)
   {
-    for (size_t i = 0; i < student.second.classCodes.size(); i++)
+    for (size_t i = 0; i < student.second.classCodes.size(); i++) // Iterate through students classes and store IDs of all student's in the class to remove
     {
       if (student.second.classCodes[i] == classCode)
       {
@@ -145,7 +149,7 @@ int studentRegistry::removeClass(const std::string& classCode, const std::unorde
 
   for (const auto& studentID : studentIDs)
   {
-    if (dropClass(studentID, classCode) == true)
+    if (dropClass(studentID, classCode) == true) // If the class is dropped, increment the # of students who had it dropped
     {
       dropped += 1;
     }

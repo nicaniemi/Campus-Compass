@@ -28,7 +28,6 @@ add_executable(Main
         src/Graph.cpp
         src/Connection.h
         src/student.h
-        src/student.cpp
         src/studentRegistry.h
         src/studentRegistry.cpp
 )
@@ -40,7 +39,6 @@ add_executable(Tests
         src/data.h
         src/loader.cpp
         src/Graph.cpp
-        src/student.cpp
         src/studentRegistry.cpp
         )
         

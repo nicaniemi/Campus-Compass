@@ -234,5 +234,10 @@ int main()
 
       graph.printStudentZone(studentID, registry, classLocations);
     }
+
+    else
+    {
+      std::cout << "unsuccessful" << std::endl;
+    }
   }
 }
