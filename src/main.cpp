@@ -96,13 +96,29 @@ int main()
       std::vector<std::string> classCodes;
       std::string code;
 
+      if (classCount > 6)
+      {
+        std::cout << "unsuccessful" << std::endl;
+        continue;
+      }
+
+      if (classCount == 0)
+      {
+        std::cout << "unsuccessful" << std::endl;
+        continue;
+      }
+
       for (int j = 0; j < classCount; j++)
       {
         input >> code;
+        if (!(std::cin >> code))
+        {
+          break;
+        }
         classCodes.push_back(code);
       }
 
-      if (registry.insert(studentName, studentID, residenceID, classCodes) == true)
+      if (static_cast<int> (classCodes.size()) == classCount && registry.insert(studentName, studentID, residenceID, classCodes))
       {
         std::cout << "successful" << std::endl;
       }
