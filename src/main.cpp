@@ -261,6 +261,7 @@ int main()
 
     else
     {
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
       std::cout << "unsuccessful" << std::endl;
     }
   }
