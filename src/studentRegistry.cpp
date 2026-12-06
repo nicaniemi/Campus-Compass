@@ -96,17 +96,13 @@ bool studentRegistry::replaceClass(const std::string& studentID, const std::stri
     return false;
   }
 
-  if (newCode == codes.end() || classLocations.find(*newCode) == classLocations.end())
+  if (oldCode == codes.end() || newCode != codes.end() || classLocations.find(classCodeNew) == classLocations.end())
   {
     return false;
   }
 
-  else
-  {
-    std::replace(codes.begin(), codes.end(), classCodeOld, classCodeNew); // Replace the old class with the new
-    return true;
-  }
-  return false;
+  *oldCode = classCodeNew;
+  return true;
 }
 
 const Student* studentRegistry::findStudent(const std::string& studentID) const // Return the student given an ID

@@ -128,6 +128,11 @@ std::unordered_map<int,int> Graph::printShortestEdgesHelper(int startLocationID,
     auto u = pq.top();
     pq.pop();
 
+    if (u.first > distances.at(u.second))
+    {
+      continue;
+    }
+
     auto neighbors = adjList.find(u.second);
 
     if (neighbors != adjList.end())
@@ -163,30 +168,33 @@ void Graph::printShortestEdges(const std::string& studentID, const studentRegist
 
   const auto student = registry.findStudent(studentID); // Find the student we want to use
 
-  if (student != nullptr) // If the student exists
+  if (student == nullptr)
   {
-    // Add weights of predecessors to end point
-    const auto distances = printShortestEdgesHelper(student->locationID, predecessors);
-    std::cout << "Time For Shortest Edges: " << student->name << std::endl;
+    std::cout << "unsuccessful" << std::endl;
+    return;
+  }
 
-    // Sort class codes
-    auto sortedClassCodes = student->classCodes;
-    std::sort(sortedClassCodes.begin(), sortedClassCodes.end());
+  // Add weights of predecessors to end point
+  const auto distances = printShortestEdgesHelper(student->locationID, predecessors);
+  std::cout << "Time For Shortest Edges: " << student->name << std::endl;
 
-    for (const auto& code : sortedClassCodes)
+  // Sort class codes
+  auto sortedClassCodes = student->classCodes;
+  std::sort(sortedClassCodes.begin(), sortedClassCodes.end());
+
+  for (const auto& code : sortedClassCodes)
+  {
+    int travelTime = -1; // Initialize travel time to -1, change if we can travel from start to finish
+    auto classRoom = classLocations.find(code);
+    if (classRoom != classLocations.end())
     {
-      int travelTime = -1; // Initialize travel time to -1, change if we can travel from start to finish
-      auto classRoom = classLocations.find(code);
-      if (classRoom != classLocations.end())
+      auto dist = distances.find(classRoom->second);
+      if (dist != distances.end())
       {
-        auto dist = distances.find(classRoom->second);
-        if (dist != distances.end())
-        {
-          travelTime = dist->second;
-        }
+        travelTime = dist->second;
       }
-      std::cout << code << ": " << travelTime << std::endl;
     }
+    std::cout << code << ": " << travelTime << std::endl;
   }
 }
 

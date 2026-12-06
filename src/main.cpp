@@ -241,6 +241,7 @@ int main()
 
       auto result = registry.replaceClass(studentID, oldClassCode, newClassCode, classLocations);
 
+
       if (result == true)
       {
         std::cout << "successful" << std::endl;
