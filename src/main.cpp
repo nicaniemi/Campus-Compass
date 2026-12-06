@@ -3,6 +3,7 @@
 #include <vector>
 #include <unordered_map>
 #include <limits>
+#include <regex>
 
 #include "data.h"
 #include "loader.h"
@@ -108,13 +109,20 @@ int main()
         continue;
       }
 
+      const std::regex validClassCode("[A-Z]{3}[0-9]{4}");
+
       for (int j = 0; j < classCount; j++)
       {
-        input >> code;
-        if (!(std::cin >> code))
+        if (!(input >> code))
         {
           break;
         }
+
+        if (!regex_match(code, validClassCode))
+        {
+          break;
+        }
+
         classCodes.push_back(code);
       }
 
