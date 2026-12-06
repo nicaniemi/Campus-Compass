@@ -239,7 +239,7 @@ int main()
       std::string newClassCode;
       std::cin >> newClassCode;
 
-      auto result = registry.replaceClass(studentID, oldClassCode, newClassCode);
+      auto result = registry.replaceClass(studentID, oldClassCode, newClassCode, classLocations);
 
       if (result == true)
       {

@@ -70,7 +70,7 @@ bool studentRegistry::dropClass(const std::string& studentID, const std::string&
   return false;
 }
 
-bool studentRegistry::replaceClass(const std::string& studentID, const std::string& classCodeOld, const std::string& classCodeNew)
+bool studentRegistry::replaceClass(const std::string& studentID, const std::string& classCodeOld, const std::string& classCodeNew, const std::unordered_map<std::string, int>& classLocations)
 {
   const auto currentStudent = students.find(studentID);
 
@@ -96,6 +96,11 @@ bool studentRegistry::replaceClass(const std::string& studentID, const std::stri
     return false;
   }
 
+  if (newCode == codes.end() || classLocations.find(*newCode) == classLocations.end())
+  {
+    return false;
+  }
+
   else
   {
     std::replace(codes.begin(), codes.end(), classCodeOld, classCodeNew); // Replace the old class with the new
@@ -106,7 +111,7 @@ bool studentRegistry::replaceClass(const std::string& studentID, const std::stri
 
 const Student* studentRegistry::findStudent(const std::string& studentID) const // Return the student given an ID
 {
-  auto student = students.find(studentID);
+  const auto student = students.find(studentID);
 
   if (student == students.end())
   {
